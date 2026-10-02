@@ -193,8 +193,40 @@ for (const [name, definition] of [
 }
 database.exec("CREATE INDEX IF NOT EXISTS Post_summaryUpdatedAt_idx ON Post(summaryUpdatedAt)");
 const findExisting = database.prepare(
-  "SELECT summary, summaryModel, summarySourceHash, summaryUpdatedAt, lastModified FROM Post WHERE path = ?",
+  "SELECT slug, summary, summaryModel, summarySourceHash, summaryUpdatedAt, lastModified FROM Post WHERE path = ?",
 );
+const findSlugOwner = database.prepare("SELECT path FROM Post WHERE slug = ?");
+const renamePostPath = database.prepare("UPDATE Post SET path = ? WHERE path = ?");
+
+function resolvePostIdentity(postId) {
+  const projectPath = toProjectPath(postId);
+  let existing = findExisting.get(projectPath);
+  if (!existing) {
+    // md 与 mdx 互换且旧文件已不存在时，沿用原记录及摘要缓存。
+    const previousId = postId.replace(/\.(md|mdx)$/i, (_, extension) =>
+      extension.toLowerCase() === "md" ? ".mdx" : ".md",
+    );
+    const previousPath = toProjectPath(previousId);
+    const previous = findExisting.get(previousPath);
+    if (previous && !existsSync(join(postsDir, previousId))) {
+      renamePostPath.run(projectPath, previousPath);
+      existing = previous;
+    }
+  }
+  if (existing) return { projectPath, existing, slug: existing.slug };
+
+  const baseSlug = toSlug(postId);
+  let slug = baseSlug;
+  const suffix = createHash("sha256").update(projectPath).digest("hex").slice(0, 12);
+  let attempt = 0;
+  // 不覆盖其他文章；不同路径归一化为同一 slug 时分配稳定的后缀。
+  while (findSlugOwner.get(slug)) {
+    slug = `${baseSlug}-${suffix}${attempt === 0 ? "" : `-${attempt}`}`;
+    attempt += 1;
+  }
+  return { projectPath, existing, slug };
+}
+
 const upsert = database.prepare(`
   INSERT INTO Post
     (path, title, slug, draft, categories, hash, createdAt, updatedAt, lastModified,
@@ -230,11 +262,9 @@ for (const post of posts) {
     continue;
   }
   const postId = post.relativePath.replaceAll("\\", "/");
-  const projectPath = toProjectPath(postId);
+  const { projectPath, existing, slug } = resolvePostIdentity(postId);
   const title = readTitle(markdown, post.relativePath);
-  const slug = toSlug(postId);
   const sourceHash = createHash("sha256").update(markdown).digest("hex");
-  const existing = findExisting.get(projectPath);
   if (
     !force &&
     existing?.summarySourceHash === sourceHash &&

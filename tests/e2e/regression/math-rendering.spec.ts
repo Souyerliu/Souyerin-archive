@@ -1,5 +1,26 @@
 import { expect, test } from "@playwright/test";
 
+test("@regression 随机过程题集折叠答案中的行间公式正常显示", async ({ page }) => {
+  const response = await page.goto("/posts/mathematics/随机过程-思考题集/");
+  expect(response?.ok()).toBeTruthy();
+
+  const article = page.locator(".md .post-content");
+  await expect(article.locator("code.language-math")).toHaveCount(0);
+  await expect(article.locator(".katex-error")).toHaveCount(0);
+  await expect(article).not.toContainText("$$");
+
+  // 第三个题目的证明使用 math 围栏；前两个答案使用缩进的 $$。
+  const answer = article.locator("details").filter({ hasText: "这里我们直接证明一个一般的不等式" });
+  await answer.locator("summary").click();
+  expect(await answer.locator(".katex-display").count()).toBeGreaterThanOrEqual(4);
+  await expect(answer.locator(".katex-display").first()).toBeVisible();
+  await expect(answer.locator(".katex-html").first()).toBeVisible();
+
+  const firstAnswer = article.locator("details").first();
+  await firstAnswer.locator("summary").click();
+  await expect(firstAnswer.locator(".katex-display")).toBeVisible();
+});
+
 test("@regression 概率论 Cheat Sheet 数学公式正常显示", async ({ page }) => {
   const response = await page.goto("/posts/mathematics/概率论-cheat-sheet/");
   expect(response?.ok()).toBeTruthy();

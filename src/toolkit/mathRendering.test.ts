@@ -10,6 +10,32 @@ import { normalizeIndentedDisplayMath } from "./normalizeIndentedDisplayMath";
 import { normalizeRenderedMath } from "./normalizeRenderedMath";
 
 describe("数学公式渲染", () => {
+  it("math 代码围栏在 Markdown 中渲染为公式，普通代码保持原样", async () => {
+    const source =
+      "```math\n\\begin{aligned}x&=1\\\\y&=2\\end{aligned}\n```\n\n```js\nconst x = 1;\n```";
+    const { html } = await markdownToHtml(source, {
+      features: { math: true },
+      mdastPlugins: [katex({ throwOnError: true })],
+    });
+    const document = new DOMParser().parseFromString(html, "text/html");
+    expect(document.querySelectorAll(".katex-display")).toHaveLength(1);
+    expect(document.querySelector("code.language-math")).toBeNull();
+    expect(document.querySelector("code.language-js")?.textContent).toContain("const x = 1;");
+  });
+
+  it("折叠块和 Tabs 内的 math 代码围栏使用 MDX Katex 组件", async () => {
+    const source =
+      '<Tabs>\n<Tab label="答案">\n<details class="mdx-collapse primary">\n<summary>点击查看答案</summary>\n<div class="mdx-collapse__content">\n\n```math\nx^2\n```\n\n</div>\n</details>\n</Tab>\n</Tabs>';
+    const { code } = await mdxToJs(source, {
+      features: { math: true },
+      mdastPlugins: [katex()],
+    });
+    expect(code).toContain("Katex");
+    expect(code).toContain("displayMode");
+    expect(code).not.toContain("language-math");
+    expect(code).not.toContain("katex-html");
+  });
+
   it("Markdown 的行内、独立和表格公式输出真实 KaTeX 节点", async () => {
     const source = "$P(A)$\n\n$$\nx^2\n$$\n\n| 分布 | 期望 |\n| --- | --- |\n| $X$ | $np$ |";
     const { html } = await markdownToHtml(source, {

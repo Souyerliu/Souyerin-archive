@@ -329,7 +329,6 @@ cover: ./概率论 Cheat Sheet/folder.png
              \end{aligned}
              \right.
      $$
-     $$
 3. Gamma分布
    - 概率密度函数：
      $$
@@ -889,7 +888,7 @@ cover: ./概率论 Cheat Sheet/folder.png
   - 性质：
     - 主对角线上元素为$X_i$的方差
     - 所有元素之和为$\mathbf{X}=X_1+\cdots+X_n$的方差（$\mathrm{Var}(\sum_{i=1}^n X_i)=\sum_{i,j=1}^n\mathrm{Cov}(X_i,X_j)$）
-    - 若$(X,Y)\sim N(\mu_1,\sigma_1^2;\mu_2,\sigma_2^2;\rho)$，则 $$
+    - 若$(X,Y)\sim N(\mu_1,\sigma_1^2;\mu_2,\sigma_2^2;\rho)$，则
       $$
       \Sigma=\left(
         \begin{array}{cc}
@@ -1103,8 +1102,9 @@ cover: ./概率论 Cheat Sheet/folder.png
      $$
    - 判别：若$X_n\stackrel{P}{\longrightarrow}X$，则
      - 设$f$为定义在$\mathbb{R}$上的连续函数，则$f(X_n)\stackrel{P}{\longrightarrow}f(X)$；
-     - $$
-        lim_{n\to\infty}\mathbb{E}(\frac{|X_n-X|}{1+|X_n-X|})=0
+     - 判别公式：
+       $$
+       \lim_{n\to\infty}\mathbb{E}(\frac{|X_n-X|}{1+|X_n-X|})=0
        $$
 3. 依分布收敛性质
    - Slutsky定理：若$X_n\stackrel{d}{\longrightarrow}X,Y_n\stackrel{P}{\longrightarrow}c$（$c$为常数），则

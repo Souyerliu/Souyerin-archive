@@ -9,7 +9,5 @@ const DISPLAY_MATH_PARAGRAPH = /<p>(?<math><span class="katex-display">[\s\S]*?)
 const INLINE_MATH_PARAGRAPH = /<p>(?<math><span class="katex">[\s\S]*?)<\/p>/g;
 
 export function normalizeRenderedMath(html: string): string {
-  return html
-    .replace(DISPLAY_MATH_PARAGRAPH, "$<math>$")
-    .replace(INLINE_MATH_PARAGRAPH, "$<math>$");
+  return html.replace(DISPLAY_MATH_PARAGRAPH, "$<math>").replace(INLINE_MATH_PARAGRAPH, "$<math>");
 }

@@ -1,0 +1,54 @@
+// @vitest-environment jsdom
+
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { markdownToHtml, mdxToJs } from "satteri";
+import { describe, expect, it } from "vitest";
+
+import katex from "../satteri-plugins/katex";
+import { normalizeIndentedDisplayMath } from "./normalizeIndentedDisplayMath";
+import { normalizeRenderedMath } from "./normalizeRenderedMath";
+
+describe("数学公式渲染", () => {
+  it("Markdown 的行内、独立和表格公式输出真实 KaTeX 节点", async () => {
+    const source = "$P(A)$\n\n$$\nx^2\n$$\n\n| 分布 | 期望 |\n| --- | --- |\n| $X$ | $np$ |";
+    const { html } = await markdownToHtml(source, {
+      features: { math: true, gfm: true },
+      mdastPlugins: [katex()],
+    });
+    const document = new DOMParser().parseFromString(normalizeRenderedMath(html), "text/html");
+    expect(document.querySelectorAll(".katex")).toHaveLength(4);
+    expect(document.querySelectorAll(".katex-display")).toHaveLength(1);
+    expect(document.querySelectorAll("td .katex")).toHaveLength(2);
+    expect(document.querySelector("p .katex")?.textContent).toContain("P(A)");
+    expect(document.querySelector(".katex-error")).toBeNull();
+    document.querySelectorAll(".katex").forEach((formula) => formula.remove());
+    expect(document.body.textContent).not.toContain("$");
+  });
+
+  it("MDX 继续使用 Katex 组件，避免 HTML 被转义", async () => {
+    const { code } = await mdxToJs("$P(A)$\n\n$$\nx^2\n$$", {
+      features: { math: true },
+      mdastPlugins: [katex()],
+    });
+    expect(code).toContain("Katex");
+    expect(code).toContain("displayMode");
+    expect(code).not.toContain("katex-html");
+  });
+
+  it("概率论 Cheat Sheet 全文没有丢失公式、错误节点或残留分隔符", async () => {
+    const source = readFileSync(resolve("src/posts/mathematics/概率论 Cheat Sheet.md"), "utf8");
+    const { html } = await markdownToHtml(normalizeIndentedDisplayMath(source), {
+      features: { math: true, gfm: true },
+      mdastPlugins: [katex({ throwOnError: true })],
+    });
+    const document = new DOMParser().parseFromString(normalizeRenderedMath(html), "text/html");
+    expect(document.querySelectorAll(".katex").length).toBeGreaterThan(1000);
+    expect(document.querySelectorAll(".katex-display").length).toBeGreaterThan(140);
+    expect(document.querySelectorAll("table .katex").length).toBeGreaterThan(50);
+    expect(document.querySelector(".katex-error")).toBeNull();
+    expect(document.body.textContent).not.toContain("$$");
+    expect(document.querySelectorAll("h2")[0]?.textContent).toBe("概率的性质");
+    expect(document.body.textContent).toContain("Delta定理");
+  }, 15_000);
+});

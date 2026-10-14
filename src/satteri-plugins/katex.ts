@@ -1,8 +1,9 @@
 import { defineMdastPlugin, type MdastPluginDefinition, type MdxJsxAttributeNode } from "satteri";
+import { renderToString } from "katex";
 
 /**
  * katex（satteri 版）：
- * 将 math/inlineMath 节点转换为 Katex.astro 组件
+ * Markdown 直接输出 KaTeX HTML，MDX 将公式转换为 Katex.astro 组件。
  *
  * 不能直接返回 KaTeX HTML：Satteri 的 rawHtml 在 MDX 的 Astro Container
  * 路径中会被当作文本转义，最终页面会出现 &lt;span class="katex"...。
@@ -57,10 +58,16 @@ export default function katex(options: KatexOptions = {}): MdastPluginDefinition
 
   return defineMdastPlugin({
     name: "katex",
-    math(node) {
+    math(node, ctx) {
+      if (ctx.sourceFormat === "markdown") {
+        return { rawHtml: renderToString(node.value, { displayMode: true, throwOnError }) };
+      }
       return toKatexComponent(node.value, true, throwOnError);
     },
-    inlineMath(node) {
+    inlineMath(node, ctx) {
+      if (ctx.sourceFormat === "markdown") {
+        return { rawHtml: renderToString(node.value, { displayMode: false, throwOnError }) };
+      }
       return toKatexComponent(node.value, false, throwOnError);
     },
   });

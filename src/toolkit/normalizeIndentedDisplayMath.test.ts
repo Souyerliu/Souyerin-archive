@@ -8,7 +8,7 @@ import {
 describe("normalizeIndentedDisplayMath", () => {
   it("normalizes indented display-math fences", () => {
     expect(normalizeIndentedDisplayMath("- item\n    $$\n    x^2\n    $$")).toBe(
-      "- item\n$$\n    x^2\n$$",
+      "- item\n    ```math\n    x^2\n    ```",
     );
   });
 
@@ -19,8 +19,19 @@ describe("normalizeIndentedDisplayMath", () => {
 
   it("preserves CRLF line endings", () => {
     expect(normalizeIndentedDisplayMath("- item\r\n    $$\r\n    x^2\r\n    $$")).toBe(
-      "- item\r\n$$\r\n    x^2\r\n$$",
+      "- item\r\n    ```math\r\n    x^2\r\n    ```",
     );
+  });
+
+  it("保留顶层公式、未闭合公式与波浪号代码围栏", () => {
+    for (const source of ["$$\nx^2\n  $$", "  $$\nx^2", "~~~md\n  $$\n  x^2\n  $$\n~~~"]) {
+      expect(normalizeIndentedDisplayMath(source)).toBe(source);
+    }
+  });
+
+  it("再次处理不会改变公式代码围栏", () => {
+    const normalized = normalizeIndentedDisplayMath("- item\n  $$\n  x^2\n  $$\n  after");
+    expect(normalizeIndentedDisplayMath(normalized)).toBe(normalized);
   });
 });
 

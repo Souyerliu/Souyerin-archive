@@ -1,37 +1,79 @@
 /**
- * Satteri only recognises display-math fences at the start of a line. Older
- * posts indent `$$` to align formulas with list content, which otherwise makes
- * one math node consume the rest of the document. Normalise those fence lines
- * while leaving fenced code examples untouched.
+ * Satteri 无法可靠识别缩进的 $$。转换为现有 KaTeX 插件支持的 math
+ * 代码围栏，保留列表缩进；把 $$ 移到行首会打断列表，让后续正文变成代码。
+ * 普通代码围栏和顶层公式保持原样。
  */
 export function normalizeIndentedDisplayMath(source: string): string {
   let codeFence: { marker: string; length: number } | undefined;
+  let standardMath = false;
+  const lines = source.split("\n");
+  const output: string[] = [];
 
-  return source
-    .split("\n")
-    .map((line) => {
-      const content = line.endsWith("\r") ? line.slice(0, -1) : line;
-      const carriageReturn = line.endsWith("\r") ? "\r" : "";
-      const fence = content.match(/^\s*(`{3,}|~{3,})/);
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const content = line.endsWith("\r") ? line.slice(0, -1) : line;
+    const carriageReturn = line.endsWith("\r") ? "\r" : "";
+    const fence = content.match(/^\s*(`{3,}|~{3,})/);
 
-      if (codeFence) {
-        if (fence && fence[1][0] === codeFence.marker && fence[1].length >= codeFence.length) {
-          codeFence = undefined;
-        }
-        return line;
+    if (codeFence) {
+      if (fence && fence[1][0] === codeFence.marker && fence[1].length >= codeFence.length) {
+        codeFence = undefined;
       }
+      output.push(line);
+      continue;
+    }
 
-      if (fence) {
-        codeFence = {
-          marker: fence[1][0],
-          length: fence[1].length,
-        };
-        return line;
-      }
+    if (fence) {
+      codeFence = {
+        marker: fence[1][0],
+        length: fence[1].length,
+      };
+      output.push(line);
+      continue;
+    }
 
-      return /^[\t ]+\$\$[\t ]*$/.test(content) ? `$$${carriageReturn}` : line;
-    })
-    .join("\n");
+    if (standardMath) {
+      output.push(line);
+      if (/^\s*\$\$[\t ]*$/.test(content)) standardMath = false;
+      continue;
+    }
+    if (/^\$\$(?!.*\$\$)/.test(content)) {
+      standardMath = true;
+      output.push(line);
+      continue;
+    }
+
+    const opening = content.match(/^([\t ]+)\$\$[\t ]*$/);
+    if (!opening) {
+      output.push(line);
+      continue;
+    }
+    let closingIndex = index + 1;
+    while (closingIndex < lines.length && !/^\s*\$\$[\t ]*\r?$/.test(lines[closingIndex])) {
+      closingIndex += 1;
+    }
+    if (closingIndex === lines.length) {
+      output.push(line);
+      continue;
+    }
+
+    const indentation = opening[1];
+    // 使用比公式内容更长的围栏，避免公式中的反引号提前结束代码块。
+    const body = lines.slice(index + 1, closingIndex);
+    const marker = "`".repeat(
+      Math.max(
+        3,
+        ...body.flatMap((value) => [...value.matchAll(/`+/g)].map((match) => match[0].length + 1)),
+      ),
+    );
+    output.push(
+      `${indentation}${marker}math${carriageReturn}`,
+      ...body,
+      `${indentation}${marker}${lines[closingIndex].endsWith("\r") ? "\r" : ""}`,
+    );
+    index = closingIndex;
+  }
+  return output.join("\n");
 }
 
 /**

@@ -10,6 +10,24 @@ import { normalizeIndentedDisplayMath } from "./normalizeIndentedDisplayMath";
 import { normalizeRenderedMath } from "./normalizeRenderedMath";
 
 describe("数学公式渲染", () => {
+  it("列表公式保留同级条目、后续正文和行内公式，不产生纯文本代码块", async () => {
+    const source =
+      "- 外层\n  - 第一项\n    $$\n    x^2\n    $$\n    后续正文 $X$\n  - 第二项\n    $$\n    y^2\n    $$\n    说明 $Y$\n\n```text\n保留代码\n```";
+    const { html } = await markdownToHtml(normalizeIndentedDisplayMath(source), {
+      features: { math: true },
+      mdastPlugins: [katex({ throwOnError: true })],
+    });
+    const document = new DOMParser().parseFromString(html, "text/html");
+    const items = document.querySelectorAll("body > ul > li > ul > li");
+    expect(items).toHaveLength(2);
+    expect(items[0].textContent).toContain("后续正文");
+    expect(items[1].textContent).toContain("说明");
+    expect(document.querySelectorAll("li .katex-display")).toHaveLength(2);
+    expect(document.querySelectorAll("li .katex")).toHaveLength(4);
+    expect(document.querySelectorAll("pre")).toHaveLength(1);
+    expect(document.querySelector("pre code.language-text")?.textContent).toContain("保留代码");
+  });
+
   it("math 代码围栏在 Markdown 中渲染为公式，普通代码保持原样", async () => {
     const source =
       "```math\n\\begin{aligned}x&=1\\\\y&=2\\end{aligned}\n```\n\n```js\nconst x = 1;\n```";
@@ -74,6 +92,7 @@ describe("数学公式渲染", () => {
     expect(document.querySelectorAll("table .katex").length).toBeGreaterThan(50);
     expect(document.querySelector(".katex-error")).toBeNull();
     expect(document.body.textContent).not.toContain("$$");
+    expect(document.querySelector("pre")).toBeNull();
     expect(document.querySelectorAll("h2")[0]?.textContent).toBe("概率的性质");
     expect(document.body.textContent).toContain("Delta定理");
   }, 15_000);

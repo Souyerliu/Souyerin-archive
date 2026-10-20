@@ -296,7 +296,7 @@ cover: ./随机过程-思考题集/folder.png
       此为最佳线性逼近（会在线性模型中出现）
       </div>
       </details>
-      （2）证明：设$g(X)$为关于$X$的函数，则$\mathbb{E}[(Y-g(X))^2]$渠道最小值当且仅当$g(X)=\mathbb{E}(Y|X)$。（即最佳逼近）
+      （2）证明：设$g(X)$为关于$X$的函数，则$\mathbb{E}[(Y-g(X))^2]$取到最小值当且仅当$g(X)=\mathbb{E}(Y|X)$。（即最佳逼近）
       <details class="mdx-collapse primary">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
@@ -320,7 +320,7 @@ cover: ./随机过程-思考题集/folder.png
       $$
       \mathbb{E}[(Y-g(X))^2]\geq \mathbb{E}[(Y-\mathbb{E}(Y|X))^2]
       $$
-      去等号当且仅当$g(X)=\mathbb{E}(Y|X)$。
+      取等号当且仅当$g(X)=\mathbb{E}(Y|X)$。
       ____
       补充：在[随机向量典型题目](/posts/mathematics/概率论-题目分类汇编/#随机向量典型题目)第10题中，我们得到二元正态分布对应的条件概率
       $\mathbb{E}(X\mid Y)=\mathbb{E}X+\rho\dfrac{\sqrt{\mathrm{Var}X}}{\sqrt{\mathrm{Var}Y}}(Y-\mathbb{E}Y)$，这和上面第一问的线性逼近得到的结果几乎相同（除了$X,Y$顺序不一样）  

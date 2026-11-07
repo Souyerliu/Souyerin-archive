@@ -81,7 +81,7 @@ describe("数学公式渲染", () => {
   });
 
   it("概率论 Cheat Sheet 全文没有丢失公式、错误节点或残留分隔符", async () => {
-    const source = readFileSync(resolve("src/posts/mathematics/概率论 Cheat Sheet.md"), "utf8");
+    const source = readFileSync(resolve("src/posts/mathematics/概率论 Cheat Sheet.mdx"), "utf8");
     const { html } = await markdownToHtml(normalizeIndentedDisplayMath(source), {
       features: { math: true, gfm: true },
       mdastPlugins: [katex({ throwOnError: true })],

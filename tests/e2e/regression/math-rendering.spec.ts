@@ -28,6 +28,8 @@ test("@regression 概率论 Cheat Sheet 数学公式正常显示", async ({ page
   const article = page.locator(".md .post-content");
   expect(await article.locator(".katex").count()).toBeGreaterThan(1000);
   expect(await article.locator(".katex-display").count()).toBeGreaterThan(140);
+  // 本文没有代码示例，公式和列表正文都不应被解析成 PlainText 代码块。
+  await expect(article.locator("pre, code-block")).toHaveCount(0);
   await expect(article.locator(".katex-error")).toHaveCount(0);
   await expect(article).not.toContainText("$$");
   await expect(article.locator(".katex-html").first()).toBeVisible();

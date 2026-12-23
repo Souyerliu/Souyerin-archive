@@ -10,7 +10,7 @@ cover: ./数理统计-练习题集/cover.jpg
 > 呃啊，马上要期~~中~~（末）考试了，紧急整理一波……（主要摘录茆书的习题+补充题）
 # 统计量及其分布
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设离散总体的分布列为
 $$
@@ -18,7 +18,7 @@ $$
 $$
     现进行不放回抽样，$x_1, x_2, \cdots, x_n$为样本，$\displaystyle\overline{x} = \frac{1}{n} \sum_{i=1}^n x_i$为样本均值，求 $\mathbb{E}(\overline{x})$与 $\text{Var}(\overline{x})$（表示成 $N$的函数）。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     > 注意：本题的样本由于来自不放回抽样，所以不是简单随机样本，不具有独立同分布性质。
@@ -50,14 +50,14 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设总体$X$的分布函数为$F(x)$，经验分布函数为$F_n(x)$，试证
 $$
     \mathbb{E}[F_n(x)] = F(x), \quad \text{Var}[F_n(x)] = \frac{1}{n} F(x)[1 - F(x)].
 $$
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：设$x_1, x_2, \cdots, x_n$是取自总体分布函数为$F(x)$的样本，则经验分布函数为
@@ -85,7 +85,7 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设总体的四阶中心矩$\nu_4 = \mathbb{E}\{X - \mathbb{E}(X)\}^4$存在，总体方差记为$\sigma^2$。求证：样本方差
 $$
@@ -96,7 +96,7 @@ $$
         \text{Var}(s^2) = \frac{n(\nu_4 - \sigma^4)}{(n-1)^2} - \frac{2(\nu_4 - 2\sigma^4)}{(n-1)^2} + \frac{\nu_4 - 3\sigma^4}{n(n-1)^2}.
 $$
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：设
@@ -143,14 +143,14 @@ $$
       </div>
       </details>
    </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设总体$X$的$3$阶中心矩$\nu_3=\mathbb{E}\{X-\mathbb{E}(X)\}^3$存在。若$x_1,\ldots,x_n$是来自该总体的样本，样本均值和样本方差分别记作$\overline{x}$和$s^2$，求证：
 $$
     \text{Cov}(\overline{x},s^2)=\frac{\nu_3}n.
 $$
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       沿用上一题对$A_k$的定义，则$\overline{x}=A_1+\mu,s^2=\dfrac{n}{n-1}\left(\sigma^2 + A_2 - A_1^2\right)$，所以
@@ -174,7 +174,7 @@ $$
       </details>
    </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设总体$X$服从双参数指数分布，其分布函数为
 $$
@@ -190,7 +190,7 @@ $$
 $$
     服从自由度为$2$的$\chi^2$分布$(i = 2, 3, \cdots, n)$.
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明： 令 $y_i = \dfrac{x_i - \mu}{\sigma} \sim \text{Exp}(1)$，则 $y_{(1)}, y_{(2)}, \cdots, y_{(n)}$的联合密度为
@@ -236,7 +236,7 @@ $$
       </div>
       </details>
    </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$x_{(1)}$和$x_{(n)}$分别为容量$n$的样本的最小和最大次序统计量，
     （1）证明极差$R_n = x_{(n)} - x_{(1)}$的分布函数  
@@ -246,7 +246,7 @@ $$
       其中$F(y)$与$p(y)$分别为总体的分布函数与密度函数；  
     （2） 利用（1）的结论，求总体为指数分布$\text{Exp}(\lambda)$时，样本极差$R_n$的分布。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：  
@@ -277,11 +277,11 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$x_1, x_2, \cdots, x_n$是来自分布函数为$F(x)$，密度函数为$p(x)$的一个样本。$x_{(1)}$，  $x_{(2)}, \cdots, x_{(n)}$是其次序统计量，试求在$x_{(r+1)}, \cdots, x_{(n)}$给定时，$x_{(1)}, \cdots, x_{(r)}$的联合条件密度函数。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       次序统计量$x_{(1)}, x_{(2)}, \cdots, x_{(n)}$联合密度函数为
@@ -306,14 +306,14 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     证明：若$U \sim \chi^2(n)$,$V \sim \chi^2(m)$，且$U$与$V$相互独立，则
 $$
     \frac{U}{U+V} \sim \text{Be}\left(\frac{n}{2}, \frac{m}{2}\right).
 $$
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：由题得$U\sim \mathrm{Ga}\left(\frac{n}{2}, \frac{1}{2}\right),V \sim \mathrm{Ga}\left(\frac{m}{2}, \frac{1}{2}\right)$，其密度函数分别为：
@@ -363,7 +363,7 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$X_1, \ldots, X_n, X_{n+1}$是来自$N(\mu, \sigma^2)$的样本，记
 $$
@@ -371,7 +371,7 @@ $$
 $$
     计算$\mathbb{E}(S_n^3)$。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设$Y=\dfrac{(n-1)S_n^2}{\sigma^2}$，则$Y\sim\chi^2(n-1)$，那么
@@ -390,12 +390,12 @@ $$
       </details>
    </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$\displaystyle x_1, x_2, \cdots, x_n\stackrel{i.i.d}{\sim}N(\mu, \sigma^2),\overline{x} = \frac{1}{n} \sum_{i=1}^n x_i,s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i - \overline{x})^2$。  
     记$\xi = \dfrac{x_1 - \overline{x}}{s}$，试找出$\xi$与$t$分布的联系（提示：作正交变换$\displaystyle y_1 = \sqrt{n} \overline{x},y_2 = \sqrt{\frac{n}{n-1}} (x_1 - \overline{x}),y_i = \sum_{j=1}^n c_{ij}x_j, i = 3, 4, \cdots, n$）。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       基于上述正交变换可知，$y_1,\cdots,y_n$相互独立且
@@ -425,7 +425,7 @@ $$
 </div>
 # 参数估计
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设简单样本$X_1, \ldots, X_n \sim F$。对给定常数$x_0$，令
 $$
@@ -436,7 +436,7 @@ $$
       （2）证明$F_n(x_0)$是$F(x_0)$的相合估计；  
       （3）证明$F_n(x_0)$的渐近正态性。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）证明：
@@ -467,7 +467,7 @@ $$
       </details>
    </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设随机变量$Y_1, \ldots, Y_n$满足
 $$
@@ -478,7 +478,7 @@ $$
     （2）求$\beta$的 MLE 并证明它是$\beta$的一个无偏估计；  
     （3）求$\beta$的 MLE 的分布。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）因为$\varepsilon_1, \ldots, \varepsilon_n\stackrel{i.i.d}{\sim}N(0,\sigma^2)$，所以$Y_i\sim N(x_i\beta,\sigma^2)$，那么$(Y_1,\cdots,Y_n)$的联合概率密度函数为
@@ -538,7 +538,7 @@ $$
       </details>
    </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     一个零膨胀泊松分布的概率函数是
 $$
@@ -553,7 +553,7 @@ $$
     （2）请写出参数$(\lambda, \pi)$的对数似然函数；  
     （3）请写出计算参数$(\lambda, \pi)$的最大似然估计的EM算法。  
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）因为
@@ -640,7 +640,7 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$x_1, \ldots, x_n$是独立同分布随机变量，$0 < \theta < 1$,
 $$
@@ -650,7 +650,7 @@ $$
     （2）求$\theta$的矩估计$\hat{\theta}_2$；  
     （3）求$\theta$的无偏估计的方差的C-R下界。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）设$x_1,\cdots,x_n$中取值$-1,0,1$的随机变量分别有$n_1,n_2,n_3$个（$n_1+n_2+n_3=1$），那么
@@ -701,7 +701,7 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$X_1, \ldots, X_n$是来自正态分布$N(\mu, \sigma^2)$的一组简单随机样本，其中$\mu$和$\sigma^2$都未知。记
 $$
@@ -711,7 +711,7 @@ $$
     （1）计算$\text{Var}(S_n^2)$；  
     （2）构造$\mu^3 + \sigma^4$的UMVUE。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）因为样本服从正态分布，故
@@ -751,14 +751,14 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$X_1, X_2, \ldots, X_n$是来自$N(\mu, 1)$的简单随机样本，其中$\mu$未知。用$\overline{X}$表示样本均值。令$p = P(X_1 \geq 0)$。回答以下问题：    
     （1）求$p$的最大似然估计$\hat{p}$；  
     （2）求$\sqrt{n}(\hat{p} - p)$的极限分布；    
     （3）求$p$的UMVUE.
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）因为$X_1\sim N(\mu,1)$，所以
@@ -805,11 +805,11 @@ $$
       </div>
       </details>
    </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$X_1, X_2, \ldots, X_n$是来自$\displaystyle U\left(\theta - \frac{1}{2}, \theta + \frac{1}{2}\right)$的样本，求$\theta$的置信水平为$1 - \alpha$的置信区间。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       令$Y_i=X_i-\theta,\,i=1,2,\cdots,n$，则有
@@ -853,7 +853,7 @@ $$
 > 其实这一章涉及具体数据的计算题解题套路都差不多，就是遵循假设检验的那套流程即可。可能唯一需要思考的就是一些带理论或证明性质的题目。
 
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设正态总体的方差$\sigma^2$已知值，均值$\mu$只能取$\mu_0$或$\mu_1$（$\mu_1 < \mu_0$）两值之一，$\overline{x}$为总体的容量为$n$的样本均值，考虑检验问题
 $$
@@ -865,7 +865,7 @@ $$
 $$
     从而在$\alpha, \beta$给定时，有$\displaystyle n = (u_{1-\alpha} + u_{1-\beta})^2 \frac{\sigma^2}{(\mu_1 - \mu_0)^2}$。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       由于$\displaystyle\overline{x} \sim N\left(\mu, \frac{\sigma^2}{n}\right)$，故检验犯第二类错误的概率为
@@ -888,11 +888,11 @@ $$
       </div>
       </details>
    </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     若在猜硬币正反面游戏中，某人在$100$次试猜中，共猜中$60$次，你认为他是否有诀窍（取$\alpha = 0.05$）？
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设$p$为该人猜中概率，则该问题可以归结为如下假设检验问题：
@@ -917,7 +917,7 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     某建筑公司宣称其座下建筑工地平均每天发生事故次数不超过$0.6$起，现记录了该建筑工地$200$天的安全生产情况，事故数据记录如下：
 
@@ -927,7 +927,7 @@ $$
 
     在$\alpha = 0.05$下检验该建筑公司的宣称是否成立。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设$X$表示该建筑工地一天所发生的事故数，可认为$X$服从泊松分布$P(\lambda)$，$\lambda$表示平均每天发生事故次数。要检验的假设是
@@ -945,11 +945,11 @@ $$
       </div>
       </details>
    </div>
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$x_1, x_2, \cdots, x_n$为来自正态总体$N(\mu, \sigma^2)$的 i.i.d 样本，其中$\mu, \sigma^2$未知。证明关于检验问题$H_0: \mu \leq \mu_0\quad\text{vs}\quad H_1: \mu > \mu_0$的单侧$t$检验是似然比检验（显著性水平$\alpha < \dfrac{1}{2}$）。
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：记$\theta = (\mu, \sigma^2)$，样本的联合密度函数为
@@ -982,11 +982,11 @@ $$
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     某种配偶的后代按体格的属性分为三类，各类的数目分别是$10,53,46$。按照某种遗传模型其频率之比应为$p^2 : 2p(1-p) : (1-p)^2$，问数据与模型是否相符（$\alpha = 0.05$）？
     </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       这是一个分布拟合优度检验，总体可分为三类。若记三类出现的概率分别为$p_1, p_2, p_3$，则要检验的假设为

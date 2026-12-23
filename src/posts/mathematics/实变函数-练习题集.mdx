@@ -45,7 +45,7 @@ $$
     </div>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
       设$\{A_n,n\geq 1\}$为任一集列，问下面等式是否成立？
 $$
@@ -55,7 +55,7 @@ $$
       \end{aligned}
 $$
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
       均成立。直观理解：   
@@ -65,7 +65,7 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     证明：
 $$
@@ -74,7 +74,7 @@ $$
 $$
     其中$\chi_A(x)$表示$A$的示性函数。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     证明：以第一个式子为例，  
@@ -85,7 +85,7 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设f(x)是定义在$[0,1]$上的实值函数，且存在常数$M$,使得对于$[0,1]$中的任意有限个数$x_1,x_2,\cdots,x_n$，均有
 $$
@@ -93,7 +93,7 @@ $$
 $$
     证明集合$E=\{x\in[0,1]: f(x)\neq 0\}$为可数集.
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     证明：设集列$E_n=\{x\in[0,1]: |f(x)|\geq\frac{1}{n},n\in \Z^+\}$，则$\displaystyle E=\bigcup_{n=1}^\infty E_n$。
@@ -112,11 +112,11 @@ $$
     </div>
     </details>
   </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     证明$x\in A'$当且仅当对任意的$\epsilon>0$，$(U(x,\epsilon)\setminus\{x\})\cap A\neq\varnothing$.
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     证明：  
@@ -142,7 +142,7 @@ $$
       </div>
     </div>
   </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     证明：  
     （1）$G_{\delta}$型集和$F_{\delta}$型集都是Borel集.  
@@ -151,7 +151,7 @@ $$
     > 补充定义1：若$E\subset\R^n$是可列个开集的交集，则称$E$为$G_\delta$型集；若$E$是可列个闭集的并集，则称$E$是$F_\sigma$型集。   
     > 补充定义2：由$\R^n$所有开子集构成集类生成的$\sigma-$代数记称为Borel$-\sigma$代数（记为$\mathcal{B}$），其元素称为Borel集。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     （1）证明：设$G$为$G_\delta$型集，则$G=\bigcap G_i$（$G_i$均为开集），那么$G_i\in\mathcal{B}$。而Borel集对可列交封闭，所以$G\in\mathcal{B}$；   
@@ -175,11 +175,11 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$f(x)$是定义在$\mathbb{R}^n$上的实值函数，证明$f \in\mathcal{C}(\mathbb{R}^n)$（即$f$是连续函数）当且仅当对任意的常数$a$，集合$\{x : f(x) \leq a\}$和$\{x : f(x) \geq a\}$都是闭集。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     1. 充分性   
@@ -191,11 +191,11 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     证明：设$f$是定义在$\R^n$上的实值函数，则$f\in\mathcal{C}(\R^n)$当且仅当对任意的$G\in\mathcal{O}(\R^1),f^{-1}(G)\in\mathcal{O}(\R^n)$.
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     1. 充分性  
@@ -223,11 +223,11 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
     <div class="quiz-question">
     设$f(x)$是定义在$\R^1$上的实值函数，证明$f$的连续点集为$G_\delta$型集.
     </div>
-    <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+    <details class="mdx-collapse">
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
     证明：构造$G_\delta$型集$\bigcap G_n$，其中$G_n=\{x: |f(x_1)-f(x_2)|< \dfrac{1}{n},x_1,x_2\in(x-\delta_x,x+\delta_x)\}$，下面分两步证明：   
@@ -243,13 +243,13 @@ $$
 
 # 可测集
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       （1）设$A,B\subset\R^n$,且$m^*(A),m^*(B)< \infty$,证明$|m^*(A)-m^*(B)|\leq m^*(A\triangle B)$.  
       （2）设$A,B,C\subset\R^n$,且$m^*(A\triangle B)=m^*(B\triangle C)=0$，证明$m^*(A\triangle C)=0$.
       > $A\triangle B$表示$A$和$B$的对称差（$(A\setminus B)\cup(B\setminus A)$）
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）证明：因为  
@@ -265,7 +265,7 @@ $$
       </div>
       </details>
   </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$\{E_n, n \geq 1\}$是$\mathbb{R}^n$中的可测集列，若
 $$
@@ -276,7 +276,7 @@ $$
       m\left( \varlimsup_{n \to \infty} E_n \right) \geq \varlimsup_{n \to \infty} m(E_n).
 $$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：设$\displaystyle\bigcup_{k=n}^\infty E_k=A_n$，则$A_n\in\mathcal{M}$且$E_n\subset A_n$，所以$m(E_n)\leq m(A_n)$。又因为$\{A_n,n\geq 1\}$单调不增，所以$\{A_n\}$收敛，进而$\displaystyle\varlimsup_{n\to\infty}m(E_n)\leq\varlimsup_{n\to\infty}m(A_n)$；  
@@ -288,11 +288,11 @@ $$
       </div>
       </details>
   </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$E\subset\R^n$，证明存在$G_\delta$型集$G$,使得$G\supset E$，且$m^*(G)=m^*(E)$.
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：
@@ -313,11 +313,11 @@ $$
       </div>
       </details>
   </div>
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       证明$E\in\mathcal{M}$当且仅当对任意的$\epsilon>0$，存在开集$G_1,G_2$，使得$G_1\supset E,G_2\supset E^c$且$m(G_1\cap G_2)< \epsilon$.
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       必要性：因为$E\in\mathcal{M}$，所以任意$\epsilon>0$，存在开集$G$与闭集$F$满足$F\subset E\subset G$，且$m(G\setminus E)< \dfrac{\epsilon}{2},m(E\setminus F)< \dfrac{\epsilon}{2}$。令$G_1=G,G_2=F^c$，则
@@ -336,11 +336,11 @@ $$
 </div>
 # 可测函数
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$f$是定义在$\mathbb{R}^n$上的实值函数，则$f \in \mathcal{M}(\mathbb{R}^n)$当且仅当对任意的$G \in \mathcal{O}(\mathbb{R}^1)$，$f^{-1}(G)\in \mathcal{M}$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       必要性显然：对任意$t\in\R^1$，取$G=(t,\infty)\in\mathcal{O}(\R^1)$，则有$\{x\in\R^1:f(x)>t\}=f^{-1}(G)\in\mathcal{M}$，所以$f\in\mathcal{M}(\R^n)$。  
@@ -357,12 +357,12 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$m(E) < \infty$，对任意的$n \geq 1$，$f_n \in \mathcal{M}(E)$，且$f_n \xrightarrow{a.e.} f$。证明存在一列可测集$E_k \subset E$，$k \geq 1$，使得 
       $\displaystyle m\left( E \setminus \bigcup_{k=1}^{\infty} E_k \right) = 0$，且$\{f_n, n \geq 1\}$在每个$E_k$上一致收敛到$f$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：因为$m(E) < \infty$，$f_n \xrightarrow{a.e.} f$，所以由Egorov定理，$f_n \xrightarrow{a.un.} f$，即对任意$k\geq 1$，存在可测集$F_k\subset E$，使$m(F_k)\leq\dfrac{1}{k}$，且$\{f_n, n \geq 1\}$在$E\setminus F_k$上一致收敛到$f$。  
@@ -375,12 +375,12 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       利用Riesz定理证明：设函数$f, g, f_n, g_n (n \geq 1)$都是$E$上的可测函数，$m(E) < \infty$且$f_n \xrightarrow{m} f,g_n \xrightarrow{m} g$，则$f_n g_n \xrightarrow{m} f g$。
       > Riesz 定理：设在$E$上$f_n \xrightarrow{m} f$，则存在子列$\{f_{n_k}, k \geq 1\}$使得$f_{n_k} \xrightarrow{a.e.} f$成立。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：若结论不成立，则存在一个子列$\{f_{n_k}g_{n_k}\}$，存在$\epsilon_0>0,\delta_0>0$，使对任意$k$，
@@ -398,11 +398,11 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$f$为定义在$E \subset \mathbb{R}^n$上的广义实值函数，对任意的$\delta > 0$，存在闭子集$F \subset E$，使得$m(E\setminus F) < \delta$，$f$在$F$上连续，证明$f \in\mathcal{M}(E)$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       > 此题即为Lusin定理的逆命题。  
@@ -414,11 +414,11 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       证明：设$f$为$\mathbb{R}^1$上的单调函数，则$f \in \mathcal{M}(\mathbb{R}^1)$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       对任意实数$t$，记集合$A_t\coloneqq\{x\in\R^1:f(x)>t\}$，则$A_t$可能为空集（如$t=\pi,f(x)=\arctan x$），属于可测集。  
@@ -430,14 +430,14 @@ $$
 </div>
 # 可积函数
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$f$是定义在$[0,1]$上的单调不降的函数，证明对任意$E \subset [0,1],m(E) = t$，有
 $$
       \int_{[0,t]} f(x)\mathrm{d}x \leq \int_E f(x)\mathrm{d}x.
 $$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：因为
@@ -458,11 +458,11 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$\{f_n,n\geq 1\}\subset\mathcal{M}^+(E),f_n\stackrel{m}{\longrightarrow}f$，证明$\displaystyle\int_E f\leq \varliminf_{n\to\infty}\int_E f_n$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：由下极限的定义，存在子列$\{f_{n_k}\}$使得  
@@ -477,14 +477,14 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$f(x, y) \in \mathcal{L}([0, 1] \times [0, 1])$，证明
 $$
       \int_0^1 \left( \int_0^y f(x, y)\mathrm{d}x \right)\mathrm{d}y = \int_0^1 \left( \int_x^1 f(x, y)\mathrm{d}y \right)\mathrm{d}x.
 $$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       令$D = \{(x, y) : x \leq y\}$，由$f(x, y) \in \mathcal{L}([0, 1] \times [0, 1])$及$|f \cdot \chi_D| \leq |f|$知，$f(x, y)\chi_D(x, y) \in \mathcal{L}([0, 1] \times [0, 1])$。由 Fubini 定理知  
@@ -501,7 +501,7 @@ $$
 </div>
 # 微分与积分
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$f \in\mathcal{BV}[0, a]$,
 $$
@@ -513,7 +513,7 @@ $$
 $$
       证明：$F \in\mathcal{BV}[0, a]$.
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：因为$f \in\mathcal{BV}[0, a]$，所以由Jordan定理，存在两个单调不减函数$\varphi$和$\psi$，使得$f=\varphi-\psi$。记
@@ -533,11 +533,11 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$f$为$[a, b]$上的单调不减函数，且$\displaystyle\int_a^b f'(x) \mathrm{d}x = f(b) - f(a)$，证明$f \in\mathcal{AC}[a, b]$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       根据微积分基本定理，只需证$f$满足牛顿-莱布尼茨公式$\displaystyle\int_a^xf'(t)\mathrm{d}t=f(x)-f(a)$。  
@@ -551,11 +551,11 @@ $$
       </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="yellow">
       <div class="quiz-question">
       设$f$在$[a, b]$上可微，$f' \in \mathcal{R}[a, b]$，证明$\displaystyle\bigvee_a^b(f)=\int_a^b |f'(x)| \mathrm{d}x.$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-yellow);--note-bg: oklch(0.97 0.04 91.8);--note-text: oklch(0.6 0.15 90);--note-hover: oklch(0.8 0.18 95);">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       一方面，对任意的$a \leq x < y \leq b$，有

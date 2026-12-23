@@ -27,7 +27,7 @@ cover: ./cover.jpg
     </div>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     应用归结法证明以下命题集是不可满足的：
 $$
@@ -38,7 +38,7 @@ $$
     \end{align}
 $$
     </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
       证明：由$(2)$蕴含消除得
@@ -64,7 +64,7 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     已知
 $$
@@ -75,7 +75,7 @@ $$
 $$
     试证明$(\exists x)(F(x)\land H(x))$。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
       证明：
@@ -98,12 +98,12 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     下面的因果图给出了不同变量之间的依赖关系：![DAG](./Intro-to-AI-quiz-for-exam/DAG.png) 
     </div> 
     （1）请写出图中$8$个变量之间的联合概率形式，并区分哪些变量是内生变量，哪些变量是外生变量；
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
 $$
@@ -117,7 +117,7 @@ $$
     </div>
     </details>
     （2）写出$X_6$到$X_8$之间所有路径及其包含的结构，并给出五个可能的限定集$Z$，使其阻塞结点$X_6$和$X_8$。
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">
       节点$X_6$到$X_8$共$9$条路径：  
@@ -166,7 +166,7 @@ $$
     </div>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
       考虑下面一个数据集，它记录了某学生多次考试的情况，请根据提供的数据按要求构建决策树。
       |是否通过考试|是否认真复习|是否超常发挥|
@@ -181,7 +181,7 @@ $$
       |否|否|是|
     </div>
     （1）根据信息增益率选择第一个属性，构建一个深度为$1$的决策树(根结点的深度为$1$)。
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">  
     先计算整个数据集的信息熵：$S=-\frac{6}{8}\log\frac{6}{8}-\frac{2}{8}\log\frac{2}{8}\approx 0.8113$；  
@@ -202,7 +202,7 @@ $$
     </div>
     </details>
     （2）根据信息增益率构建完整的决策树。请回答，这两个决策树的决策结果是否和训练数据一致，并解释说明。
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">  
     基于第一问结果，构建完整决策树：
@@ -218,7 +218,7 @@ $$
 </div>
 # 机器学习（无监督学习）相关题目
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     结合[掷硬币的例子](/posts/computer-science/introduction-to-ai/人工智能导论-ch6-机器学习下/#二硬币投掷例子)，根据如下$5$轮(每轮投掷$10$次硬币)观测的结果，使用EM算法分别估计硬币$A$和硬币$B$被投掷为正面的概率。  
    |轮次|||||||||||
@@ -229,7 +229,7 @@ $$
    | 4 | H | T | H | H | H | H | H | H | H | H |
    | 5 | H | T | T | T | H | H | T | H | H | T |
    </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">  
       参考答案（具体计算略，可参见笔记）：
@@ -263,11 +263,11 @@ $$
     </div>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     EM算法和K-均值聚类算法有着非常相似的迭代结构，可以说K-均值聚类算法是EM算法的一种特殊实现。如果将K-均值聚类中的聚类质心作为隐变量，试从EM算法角度来解释K-均值聚类算法，即描述K-均值聚类算法的E步骤和M步骤。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">  
     k-means算法可以被看做EM算法的一种特殊实现，其隐变量即为各聚类中心。  
@@ -384,7 +384,7 @@ $$
     </div>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     考虑神经网络中的一个神经元（如下图）： 
     ![neuron](./Intro-to-AI-quiz-for-exam/neuron.png)   
@@ -399,7 +399,7 @@ $$
 $$
     偏置$b=5$。现需要用这个神经元实现与非门功能（当且仅当$x_1$与$x_2$均为$1$时，输出$0$）。请给出一组合适的权重$w_1$与$w_2$取值。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">  
       由题目要求可知，$w_1$与$w_2$需满足以下条件：
@@ -486,7 +486,7 @@ $$
     </div>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     将[机器人寻路问题](/posts/computer-science/introduction-to-ai/人工智能导论-ch10-强化学习/#马尔科夫决策过程)简化为下面的$2\times 2$的网格：  
     ![grid](./Intro-to-AI-quiz-for-exam/grid.png)   
@@ -495,7 +495,7 @@ $$
     奖励值定义如下：当$S_{t+1}=s_4$时奖励值为$1$，当$S_{t+1}=s_d$时惩罚值为$-1$，其他情况下奖励值为$0$。
     若折扣因子$\gamma=0.99$，智能体在$s_1,s_2,s_3$的策略都初始化为上，终止状态$s_4,s_d$的价值函数定义为$0$，试通过联立贝尔曼方程给出状态$s_1,s_2,s_3$的价值函数。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content">  
     根据价值函数的贝尔曼方程联立方程组：
@@ -524,11 +524,11 @@ $$
     </details>
   </div>
   
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     在上题中，若每个状态的价值函数都初始化为$0$，试优化智能体在状态$s_3$的策略。（提示：使用策略优化定理）
     </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content"> 
     首先计算状态$s_3$选择上/右动作后分别所得动作-价值函数取值：
@@ -546,13 +546,13 @@ $$
     </details>
   </div>
 
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
     <div class="quiz-question">
     在上上题中，设下图表示算法的初始状态：![state](./Intro-to-AI-quiz-for-exam/state.png)    
     其中$a/b$表示对应状态的动作-价值函数的取值，斜线左侧的$a$表示$q_\pi(s,\text{上})$,斜线右侧的$b$表示$q_\pi(s,\text{右})$。  
     若$\alpha=0.5$,试给出Q-learning算法的一个片段的执行过程，并给出执行完该片段后每个状态的策略。
     </div>
-    <details class="mdx-collapse primary" style="--note-border: oklch(0.68 0.16 240);--note-bg: oklch(0.95 0.03 240);--note-text: oklch(0.45 0.12 240);--note-hover: oklch(0.6 0.15 240);"> 
+    <details class="mdx-collapse"> 
     <summary class="mdx-collapse__summary">点击查看答案</summary>
     <div class="mdx-collapse__content"> 
     根据Q-learning算法，$s_1$为初始状态，根据当前策略求出智能体应该采取的动作$a=\argmax_aq_\pi(s_1,a)=\text{上}$，执行这个动作，得到奖励$R=0$和进入下一状态$s'=s_3$，因此可如下更新对应的动作-价值函数：

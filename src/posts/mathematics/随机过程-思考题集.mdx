@@ -10,12 +10,12 @@ cover: ./随机过程-思考题集/folder.png
 本系列题集将在本学期长期更新，收集老师课上布置的部分课堂习题、“黑脸”（难度较大的）作业题及部分小测题。
 # 预备知识（概率论回顾与拓展）
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
     <div class="quiz-question">
       设$X_1,X_2,X_3$是独立同分布的随机变量，都服从正态分布$N(1,1)$，令$Z=X_1+X_2-X_3,W=2X_1-X_2+X_3$.   
       </div>
       （1）求$P(Z>W)$（用标准正态分布的分布函数$\Phi$表示）
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       将$Z,W$用$X_1,X_2,X_3$表示，即求$P(X_1-2X_2+2X_3\lt 0)$。又因为$X_1,X_2,X_3$均为正态分布且独立同分布，故$X_1-2X_2+2X_3\sim N(1,9)$。
@@ -26,7 +26,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （2）验证随机变量$Z$和$W$是独立的。
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
          证明：因为
@@ -38,7 +38,7 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       甲、乙、丙三人在玩下面的游戏。每个人开始时都有且仅有$1$元钱。
       每$6$秒钟就会响铃，铃响时每个有钱的玩家随机选择另外两名玩家中的一名并给予该玩家$1$元
@@ -47,7 +47,7 @@ cover: ./随机过程-思考题集/folder.png
       那么，$600$次铃响后，   
       </div>
       （1）每个玩家都有$1$元钱的概率是多少？ 
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设第$n$轮的状态：
@@ -60,7 +60,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （2）玩家甲恰有$2$元的概率？
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
          设第$n$轮每个玩家都有$1$元钱的状态为$A_n$（$1$种可能），玩家甲有$2$元（$2$种可能）的状态为$B_n$，有$1$元（非$A_n$情况）的状态为$C_n$（$2$种可能），有$0$元的状态为$D_n$（$2$种可能）。则
@@ -72,12 +72,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$X$为取值在$[a,b]$上的一个随机变量，证明：$\mathrm{Var}(X)\leq\dfrac{(b-a)^2}{4}$。
       （此证明思想可用于证明马尔科夫/切比雪夫不等式）
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：
@@ -110,11 +110,11 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$\{X_n,n\geq 1\}$是独立同分布的随机变量序列，证明当$n\to\infty$时$\dfrac{X_n}{n}$几乎处处收敛到$0$当且仅当$\mathbb{E}(X_1)$存在。（由此可构造依概率收敛无法推出几乎处处收敛的反例）
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       $\forall \epsilon>0$，设$A_k\doteq\left\{\left|\dfrac{X_k}{k}\right|>\epsilon\right\}$，则$\{A_k,k\geq 1\}$相互独立，且
@@ -148,11 +148,11 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       （秘书问题）某岗位有$n$个应聘者，假设应聘者的面试顺序是完全随机的。每次只面试一人，只有通过和不通过两种结果，且面试结束后立即知晓，没有通过的应聘者，面试官就失去再次招聘他的机会，一旦某位应聘者面试通过，后面的面试就自然取消。假定面试官是公正的，面试通过的人在面试官面试过的应聘者中最优。为了使得面试官能以最大的概率录用到应聘者中的最佳人选，问面试最少要面试几个人？
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       最优策略是：   
@@ -170,7 +170,7 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       一个算法的伪代码如下：
       ```
@@ -186,7 +186,7 @@ cover: ./随机过程-思考题集/folder.png
       问：  
       </div>
       （1）若第6行被注释掉，最后输出的S值平均是多少?
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
          在这一条件下，算法只对$T$赋了一次值，那么`While`内语句就最多被执行一次。（而且只有$T< 6$时执行）  
@@ -201,7 +201,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （2）若第6行没有被注释掉，最后输出的S值平均是多少?
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
          将$S$分为两个部分（设第一次$T< 6$）：第一次`For`循环S的增量$N_1$，与第一次`For`循环结束到整个`While`结束S的增量$S_1$。  
@@ -220,12 +220,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设仪器寿命服从参数为$\lambda$的指数分布，假定仪器损坏后能及时更换新仪器，而且仪器之间的寿命相互没有影响。   
       那么从某个仪器装上后开始算，长为$t$的时间内更换的仪器数量的平均数是多少？
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设$N(t)$为$0\sim t$时间内仪器的更换数量（给定$t$后属于随机变量），$T$为仪器的寿命（服从指数分布，设其概率密度函数为$f(t)$），那么
@@ -265,12 +265,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设随机变量$X,Y$满足$\mathbb{E}X,\mathbb{E}Y,\mathrm{Var}X,\mathrm{Var}Y$均存在。  
       （1）试确定参数$a,b$，使得$\mathbb{E}[(Y-aX-b)^2]$取到最小值。（由此可得到一般的线性逼近） 
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设
@@ -297,7 +297,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （2）证明：设$g(X)$为关于$X$的函数，则$\mathbb{E}[(Y-g(X))^2]$取到最小值当且仅当$g(X)=\mathbb{E}(Y|X)$。（即最佳逼近）
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：
@@ -329,7 +329,7 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
    
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       （Sanov不等式）：假设$X_1,X_2,\cdots,X_m$是取值在$[0,1]$区间上的独立同分布随机变量，记$\mathbb{E}\left(X_i\right)=p$.  
       证明：对任意$q\in[0,1]$，
@@ -338,7 +338,7 @@ cover: ./随机过程-思考题集/folder.png
       $$
       其中$D(q||p)=q\log\frac{q}{p}+(1-q)\log\frac{1-q}{1-p}$.
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       我们利用概率母函数（设为$M_X(s)$）证明：
@@ -381,7 +381,7 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       (Chernoff bound) 若随机变量X满足：对任意$b\geq s\geq 0$，$\phi\left(s\right)=\mathbb{E}\left(e^{sX}\right)< +\infty$.   
       证明：对任意$x>0$，
@@ -389,7 +389,7 @@ cover: ./随机过程-思考题集/folder.png
       P\left(X>x\right)\le\inf_{0\le s\le b}{e^{-sx}\phi\left(s\right)}
       $$
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：因为
@@ -408,11 +408,11 @@ cover: ./随机过程-思考题集/folder.png
 </div>
 # 简单随机模型
 <div class="quiz-group">
-  <div class="quiz-item">
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
     <div class="quiz-question">
       当$p\neq\dfrac{1}{2}$时, 证明Bernoulli过程不是独立增量过程.
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">  
       > 独立增量过程的定义：$\{X(t+1)-X(t),t\geq 1\},X(1)$相互独立  
@@ -424,12 +424,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       已知$\Theta\sim U\left(0,2\pi\right)$，对任意$t$，$Y_t=A\cos\left(wt+\Theta\right)$，
       称$Y=\{Y_t;t\geq0\}$为正弦波随机过程，其中$A$为振幅，$w$为角频率都是常数，$\Theta$是随机相位. 证明$Y$是严平稳过程。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：
@@ -446,14 +446,14 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       定义随机过程$Z=\{Z_t;t\geq0\}$，其中$Z_t=X\cos\left(2\pi t\right)+Y\sin\left(2\pi t\right)$, 其中$X$，$Y$是两个不相关的随机变量，分布不同但$\mathbb{E}[X]=\mathbb{E}[Y]=0,D[X]=D[Y]=1$.  
       （1）证明$Z$是平稳过程.  
       （2）若进一步假设$X$，$Y$独立且都服从正态分布, 证明$Z$是严平稳过程.  
       （3）求$Z$的二维分布概率密度函数族.
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）证明：  
@@ -501,12 +501,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$S=\{S_n;n\geq 1\}$是$(q, p)$-简单随机游动, 其中$q=1-p,p > \frac{1}{2}$，$\tau_1=\inf\{n > 0: S_n = 1\}$，  
       （1）求$\tau_1$的分布（默认初始位置为$0$）。 
       </div> 
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       因为$S$是简单随机游动且右连续，所以
@@ -522,7 +522,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （2）求$\mathbb{E}(\tau_1|S_0 = 0)$.
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       $$
@@ -548,7 +548,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （3）证明$P(\tau_1< \infty)=1$.（即从任意位置出发，一定能经过有限次游动回到位置$1$）。
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明思路1：设$f(i)=P_i(\tau_1< \infty)$表示从位置$i$出发，最终经过有限次到达$1$的概率。则
@@ -594,12 +594,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$S=\{S_n;n\geq 0\}$是初值为$0$的$(q, p)$-简单随机游动，用$T$表示$S$在首次到达$1$之前回到$0$的次数。
       已知$q\leq p$, 对任意$k\geq 0$, 证明$P(T = k) = q^kp$.
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：  
@@ -637,11 +637,11 @@ cover: ./随机过程-思考题集/folder.png
       </div>
     </div>
   </div>
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$S=\{S_n;n\geq 0\}$是右连续随机游动，步长$X$的分布为$P(X=-k)=p_k,k = -1,0,1,2,\cdots$。记$m=\mathbb{E}(|X|)$，令$\tau_1 = \inf\{n > 0; S_n= 1\}$，求$\mathbb{E}(\tau_1|S_0= 0)$.
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设$\mathbb{E}(\tau_1 | S_0 = 0)=a$，则由条件期望的平滑性及全期望公式：
@@ -671,11 +671,11 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
    
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$N_1,N_2$分别是强度为$\lambda_1, \lambda_2$的泊松过程且相互独立. 证明$N = N_1 + N_2$是强度为$\lambda_1 + \lambda_2$的泊松过程.
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设 $N_1(t)$和 $N_2(t)$是两个独立的泊松过程，强度分别为 $\lambda_1$和 $\lambda_2$。  
@@ -689,12 +689,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       以$T_k$表示$N$的第$k$次随机事件发生的时间.对任意$t>x>0$,求：
       （1）$P(t-T_k>x|N(t)=k)$；
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       当$k=0$时，$P(t-T_0>x|N(t)=0)=P(t>x|N(t)=0)=1$；  
@@ -711,7 +711,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （2）$P(t-T_{N(t)}>x)$与$P(T_{N(t)+1}-t>x)$；
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       $$
@@ -735,7 +735,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （3）以$W_k$表示$N$的第$k$次事件的间隔时间，对任意$x > 0$，求$P(W_{N(t)+1}>x)$。
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       $$
@@ -795,12 +795,12 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
    </div>
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       离散时间随机游动假定了每一次游动都在整数时刻点发生，如果游动可以在任意时刻点发生，我们可以怎样建模？试着用泊松过程和简单$(q,p)$-随机游动构造一个随机过程模型，并在$p>q$时计算从$0$位置出发首次到达位置$1$的平均时间。
       > 提示：连续时间随机游动
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       模型建立：设$(q,p)$-随机游动$\{X_t,t\geq 0\}$的游动时刻服从强度为$\lambda$的泊松过程，即在$[0,t]$时间内发生$N(t)$次游动，相邻游动时间间隔服从指数分布$\mathrm{Exp}(\lambda)$，则可以定义连续时间随机游动：
@@ -815,12 +815,12 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
    </div>
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       某个零件在运行过程中收到撞击，用$N(t)$表示$(0,t]$时间段内该零件受到的撞击次数。经验表明$N=(N(t):t\geq 0)$为参数$\lambda$的泊松过程。
       每次撞击会给零件带来一定的磨损，假定每次磨损量为$\xi_1,\xi_2,\cdots$均服从参数为$\beta$的指数分布且相互独立。若磨损总量达到或超过$\alpha>0$就要更换零件，问该零件的平均寿命。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设零件的寿命为$X$，则
@@ -859,7 +859,7 @@ cover: ./随机过程-思考题集/folder.png
 </div>
 # 离散时间马氏链
 <div class="quiz-group">
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       （存储模型）设$\xi_i, i = 1, 2, \dots$为独立同分布的非负整数值随机变量，令
          $$
@@ -873,7 +873,7 @@ cover: ./随机过程-思考题集/folder.png
          其中$k < K$为给定的两个正整数。  
       （1）证明$X = \{X_n, n \geq 0\}$为离散时间马氏链。  
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）证明：显然$X$的状态空间$S = \{0, 1, \cdots, K\}$。对任意$n \geq 1$以及$i_1, \cdots, i_{n+1} \in S$，
@@ -909,7 +909,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （2） 设$P(\xi_n = 0) = P(\xi_n = 2) = 1/4,\ P(\xi_n = 1) = 1/2$。当$k = 1, K = 3$时，写出$X$的转移概率矩阵。  
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （2）当$X_{n-1}=0$时，$X_{n}=3-\xi_n$，故矩阵第一行为
@@ -928,7 +928,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
       （3） 在（2）的条件下求$X_3$的分布。
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （3）初始分布为
@@ -943,7 +943,7 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$X$是不可约$d$周期马氏链，状态空间为$S$。对任意$i \in S$，令
       $$
@@ -952,7 +952,7 @@ cover: ./随机过程-思考题集/folder.png
       证明：
       </div>  
       （1）$S_k, 0 \leq k \leq d-1$，互不相交而且$\displaystyle S = \bigcup_{k=0}^{d-1} S_k$。 
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）先证明$\displaystyle S = \bigcup_{k=0}^{d-1} S_k$：显然$\displaystyle \bigcup_{k=0}^{d-1} S_k\subseteq S$，而对任意$j\in S$，因为$X$不可约，所以存在正整数$m$使$p_{i,j}^{(m)}>0$.
@@ -973,7 +973,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details> 
       （2）令$Y_n = X_{nd}$，那么$Y = \{ Y_n; \, n \geq 0 \}$是以$P^{(d)}$为一步转移概率矩阵的非周期马氏链。特别地，若$X_0 \in S_k$，那么$Y$是状态空间为$S_k$的非周期马氏链。
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （2）证明分三步：
@@ -1003,11 +1003,11 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$X$是马氏链，$X_0 = i, \tau_i =\inf\{ n > 0; X_n = i\},\tau_i^{(2)} = \inf\{n > \tau_i; X_n=i\}$。证明$\tau_i$与$\tau_i^{(2)}-\tau_i$独立且同分布。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       对任意正整数$m,n$，
@@ -1047,7 +1047,7 @@ cover: ./随机过程-思考题集/folder.png
     </div>
   </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       假设马氏链$X = \{X_n, n \geq 0\}$的状态空间为$\{1, 2, 3\}$，转移概率矩阵为
       $$
@@ -1059,7 +1059,7 @@ cover: ./随机过程-思考题集/folder.png
       $$
       令$\tau_3 = \inf\{n > 0, \, X_n = 3\}$，求$P(X_3 = 1 | X_0 = 1, \tau_3 > 3)$。      
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       注意到状态$3$是吸收态，所以
@@ -1076,7 +1076,7 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       记马氏链$X$的状态空间为$S=\{1,2,3,4\}$，转移概率矩阵为
       $$
@@ -1089,7 +1089,7 @@ cover: ./随机过程-思考题集/folder.png
       $$
       记$\tau_i = \inf\{n \geq 1; \, X_n = i\}$，求$P_1(\tau_3 < \tau_4)$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       进行前进一步分解：设$X_0,X_1$分别表示出发状态与第一步到达状态，则
@@ -1118,12 +1118,12 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设不可约正常返马氏链$X$的转移概率矩阵为$(p_{i,j})_{i,j \in S}, \pi = (\pi_i, i \in S)$为平稳分布。
       令$Y_n = (X_n, X_{n+1})$，证明$Y = \{Y_n; n \geq 0\}$是状态空间为$\mathcal{M} = \{(i,j); i,j \in S, p_{i,j} > 0\}$的不可约正常返马氏链，平稳分布为$(\pi_ip_{i,j}, (i,j) \in \mathcal{M})$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       1. $Y$是马氏链  
@@ -1164,11 +1164,11 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       证明：不可约马尔可夫链$X$正常返的充要条件是存在非负数列$\{z_i; i \in S\}$及一个状态$j$使得对任意$i \neq j$，$\displaystyle\sum_{k \in S} p_{i,k} z_k \leq z_i - 1$而且$\displaystyle\sum_{k \in S} p_{j,k} z_k < \infty$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：
@@ -1205,7 +1205,7 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       （1）设不可约非常返或零常返马氏链$X$的状态空间$S = \{0,1,2,\cdots\}$，证明：若数列$\{y_k\}$满足  
       $$
@@ -1216,7 +1216,7 @@ cover: ./随机过程-思考题集/folder.png
       \lim_{n \to \infty} \sum_{k \in S} p_{i,k}^{(n)} y_k = +\infty.
       $$
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：任意$k \in S$，由 X 非常返或零常返可知，$p_{i,k}^{(n)} \to 0$。注意到
@@ -1232,7 +1232,7 @@ cover: ./随机过程-思考题集/folder.png
       \sum_{k \in S} p_{i,k} y_k \leq y_i
       $$
       而且$\displaystyle\lim_{i \to +\infty} y_i = +\infty$，证明$X$常返。
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       证明：构造一个新马氏链$Y$使其转移概率为$\tilde{p}_{i,k} = p_{i,k}, i \neq j, k \in S$,
@@ -1258,7 +1258,7 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
    </div>
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       当非负整数值马氏链$X = \{X_n; n \geq 0\}$的转移概率满足：
       （1）
@@ -1281,7 +1281,7 @@ cover: ./随机过程-思考题集/folder.png
       $$
       分别讨论$X$的常返性（正常返/零常返/非常返）。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看第1问答案</summary>
       <div class="mdx-collapse__content">
       （1）由条件$0 < p_0, p_0 + p_1 < 1$可知$X$是不可约的。转移概率矩阵形式为
@@ -1321,7 +1321,7 @@ cover: ./随机过程-思考题集/folder.png
       由上上题结论（Foster-Lyapunov定理）可知$X$是正常返的。
       </div>
       </details>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看第2问答案</summary>
       <div class="mdx-collapse__content">
       （2）转移概率矩阵形式为
@@ -1361,11 +1361,11 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       假设$X$是一个不可约马氏链，状态空间为$(0,1,2,\cdots,N)$，转移概率$p_{i,j}$满足条件$\displaystyle\sum_{j \in S} j p_{i,j} = i$，令$q_i$为$X$从$i$出发到达$0$之前先到达$N$的概率，求$q_i$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       容易验证$\{q_i\}$满足方程组  
@@ -1399,11 +1399,11 @@ cover: ./随机过程-思考题集/folder.png
 </div>
 # 马氏链简单应用
 <div class="quiz-group">
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设 G-W 分支过程$X=\{X_n; n \geq 0\}$的后代均值为$m < 1$，后代方差为$\sigma^2$，假定$X_0 = 1$，求存活过粒子数的方差。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       设存活过粒子数为$\displaystyle S=\sum_{n=0}^\infty X_n$，则因为$m< 1$，所以$\mathbb{E}S=\dfrac{1}{1-m}$。而根据条件方差公式：
@@ -1429,12 +1429,12 @@ cover: ./随机过程-思考题集/folder.png
 </div>
 # 布朗运动
 <div class="quiz-group">
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       对任意$a > 0$，参考以下结论，求$(B(t), \tau_a)$的联合密度函数$f(x, s)$，其中$x\in\R, 0 < s\leq t$。
       > 对任意$t, s > 0$，$(B^*(t), B(t+s))$的联合概率密度函数$\displaystyle g(z, x) = \int_{-\infty}^z \frac{2z - u}{\pi t \sqrt{ts}}\exp\left\{-\frac{(2z - u)^2}{2t} - \frac{(x - u)^2}{2s}\right\}\mathrm{d}u, \quad z > 0, x \in \mathbb{R}.$
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       因为$\{\tau_a\leq s\}$与$\{B^*(s) \geq a\}$等价，所以$(B(t), \tau_a)$的分布函数
@@ -1472,13 +1472,13 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
    </div>
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       对任意$a \in \mathbb{R}$，记$\tau_a$为标准布朗运动$B(t)$首次访问$a$的时间，以及$L_a(\lambda) = \mathbb{E}(e^{-\lambda \tau_a}), \lambda > 0$。
       （1）证明：$L_a(\lambda)=L_1(\lambda)^{|a|}=L_1(a^2\lambda)$。
       （2）计算$L_a(\lambda)$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）当$a=0$时，$\tau_0=0$，因此$L_0(\lambda)=1=L_1(\lambda)^{0}=L_1(0)$。下面先证明$a>0$的情形：  
@@ -1516,11 +1516,11 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
    </div>
-      <div class="quiz-item">
+      <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$M = \{M(t); t \geq 0\}$是指数布朗运动，即$M(t) = e^{\mu t + \sigma B(t)}$，求$\mathbb{E}(M(s)|M(t) = x)$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       因为$\displaystyle \mathbb{E}(M(s)|M(t) = x) = e^{\mu s} \mathbb{E}\left(e^{\sigma B(s)} | B(t) = \frac{\ln x - \mu}{\sigma}\right)$，下面进行分类讨论：   
@@ -1537,11 +1537,11 @@ cover: ./随机过程-思考题集/folder.png
       </div>
       </details>
    </div>
-      <div class="quiz-item">
+      <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       $\tau_2$是标准布朗运动$\{B(t): t \geq 0\}$首次到达$2$的时间，求$a$使得$\tau_2$与$\dfrac{a}{[B(2)]^2}$同分布。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       方法一：由于$T_2$非负，$a$非负。对任意$\lambda \geq 0$,
@@ -1586,14 +1586,14 @@ cover: ./随机过程-思考题集/folder.png
     </div>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       设$Y=\{Y_n;n\geq 0\}$关于$X=\{X_n;n\geq 0\}$是鞅，$T$为一停时，证明：
       （1）$\{Y_{n\land T};n\geq 0\}$关于$X$也是鞅；
       （2）$\mathbb{E}(Y_{n\land T})=\mathbb{E}(Y_0)$，且$\mathbb{E}(|Y_{n\land T}|)$单调不降。
       （3）当$\displaystyle\sum_{n=1}^\infty \mathbb{E}\left( |Y_n - Y_{n-1}| \mathbf{1}_{\{T \ge n\}} \right) < +\infty$时，$Y_{n\land T}=\mathbb{E}(Y_T|X_0,\cdots,X_n)$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       （1）因为$\displaystyle \mathbb{E}(|Y_{n\land T}|)\leq\sum_{i=1}^n\mathbb{E}(|Y_i|)< \infty$，故$Y_{n\land T}$可积；   
@@ -1650,13 +1650,13 @@ cover: ./随机过程-思考题集/folder.png
       </details>
    </div>
 
-   <div class="quiz-item">
+   <div class="quiz-item short" data-quiz-type="short" data-answer-color="purple">
       <div class="quiz-question">
       已知$Y_k, k \geq 1$独立且都服从参数为$\theta$的泊松分布。令$\displaystyle S_n = \sum_{k=1}^n (1 - Y_k), n \geq 1$。
       （1）$\theta > 1$时求$\displaystyle P\left(\max_{n \geq 1} S_n \geq 1\right)$。
       （2）$\theta \leq 1$时，令$\tau = \inf\{n \geq 1; S_n \geq 1\}$，对任意$u > 0$，求$\mathbb{E}(e^{-u\tau})$。
       </div>
-      <details class="mdx-collapse primary">
+      <details class="mdx-collapse">
       <summary class="mdx-collapse__summary">点击查看答案</summary>
       <div class="mdx-collapse__content">
       令$\tau = \inf\{n \geq 1; S_n \geq 1\}$。由于$S_n$是右连续的随机游动，因此若$\tau < \infty$，则$S_\tau = 1$。
